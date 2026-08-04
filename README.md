@@ -38,9 +38,11 @@ python examples/python_client.py /path/to/blood-pressure-monitor.jpg
 
 完整接口约定见 [openapi.yaml](openapi.yaml)。
 
+项目当前验证结果与适用边界见 [EVALUATION.md](EVALUATION.md)。
+
 ## 申请测试权限
 
-请在仓库中提交 Access Request，说明使用场景、预计请求量与数据处理要求。请勿在 Issue 中上传患者照片、医疗记录、身份证明或任何访问密钥。
+请使用仓库中的 **Access Request** 模板提交申请，说明使用场景、预计请求量与数据处理要求。请勿在 Issue 中上传患者照片、医疗记录、身份证明或任何访问密钥。
 
 ## 隐私与安全
 
@@ -54,4 +56,3 @@ python examples/python_client.py /path/to/blood-pressure-monitor.jpg
 ## 知识产权
 
 本仓库不包含模型权重、数据集或核心推理实现。示例客户端可用于接入 SilverGuard OCR API；模型及服务端实现保留全部权利。详见 [TERMS.md](TERMS.md)。
-

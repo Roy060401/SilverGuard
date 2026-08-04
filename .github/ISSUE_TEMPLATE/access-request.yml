@@ -1,0 +1,47 @@
+name: Access Request
+description: Apply for controlled SilverGuard OCR API beta access. Do not upload medical images or personal data.
+title: "[Access Request] "
+labels:
+  - access-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿在此表单中上传患者照片、医疗记录、身份证明、访问密钥或其他敏感信息。
+  - type: input
+    id: organization
+    attributes:
+      label: Applicant or organization
+      description: Your public name or organization name.
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Intended use
+      description: Describe the product scenario and why OCR access is needed.
+    validations:
+      required: true
+  - type: dropdown
+    id: volume
+    attributes:
+      label: Expected request volume
+      options:
+        - Fewer than 100 requests per month
+        - 100-1,000 requests per month
+        - More than 1,000 requests per month
+        - Not sure yet
+    validations:
+      required: true
+  - type: checkboxes
+    id: data_commitment
+    attributes:
+      label: Data and safety commitments
+      options:
+        - label: I will not post medical images, personal data, or API keys in public issues.
+          required: true
+        - label: I understand that every OCR result requires user confirmation.
+          required: true
+        - label: I will not present the API as medical diagnosis or treatment advice.
+          required: true
+
