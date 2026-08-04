@@ -1,8 +1,16 @@
 # Evaluation and Limitations
 
-## Project validation result
+## Current internal validation result
 
-SilverGuard 项目在 4,644 张真实照片验证集上的最佳记录为 95.9%。该结果来自项目内部验证，不是第三方认证，也不代表所有设备、拍摄角度、光线和屏幕类型都能达到相同效果。
+当前 `PP-OCRv6_tiny_rec_merged_v14_320` 识别模型在同一组 5,316 张真实裁剪验证样本上的内部记录为：
+
+| Task | Exact recognition |
+| --- | ---: |
+| Blood pressure crops | 96.21% |
+| Glucose crops | 69.49% |
+| Overall crops | 92.83% |
+
+这些数据衡量的是已经裁剪出的数字区域，不是相机完整画面、连续扫描或公开 API 的端到端准确率。验证集和原始健康设备图片未随公开仓库发布，因此该结果不是第三方认证，也不能推断所有设备、光线、反光和拍摄角度都能达到同等效果。
 
 ## Expected input
 
@@ -18,4 +26,3 @@ API 结果必须由用户核对。低置信度、字段关系异常或画面质�
 ## Not a medical device claim
 
 SilverGuard OCR API 只辅助读取设备显示数字，不测量血压，不判断健康状态，也不提供诊断或治疗建议。
-
