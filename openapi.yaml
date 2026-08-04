@@ -1,0 +1,75 @@
+openapi: 3.0.3
+info:
+  title: SilverGuard OCR API
+  version: 0.1.0-private-beta
+  description: Controlled API for recognizing blood-pressure monitor readings. Model weights and server implementation are not distributed.
+servers:
+  - url: https://your-approved-endpoint.example
+    description: Replace with the endpoint provided after access approval.
+paths:
+  /v1/recognize/blood-pressure:
+    post:
+      summary: Recognize a blood-pressure monitor image
+      operationId: recognizeBloodPressure
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [image]
+              properties:
+                image:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Recognition completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BloodPressureResult"
+        "400":
+          description: Invalid or unsupported image
+        "401":
+          description: Missing or invalid API key
+        "413":
+          description: Image exceeds the allowed size
+        "429":
+          description: Rate limit exceeded
+        "500":
+          description: Recognition failed
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    BloodPressureResult:
+      type: object
+      required: [request_id, status, needs_confirmation]
+      properties:
+        request_id:
+          type: string
+        status:
+          type: string
+          enum: [success, uncertain, failed]
+        systolic:
+          type: integer
+          nullable: true
+        diastolic:
+          type: integer
+          nullable: true
+        pulse:
+          type: integer
+          nullable: true
+        confidence:
+          type: number
+          format: float
+          nullable: true
+        needs_confirmation:
+          type: boolean
+
