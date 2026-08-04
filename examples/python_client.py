@@ -6,11 +6,14 @@ from __future__ import annotations
 import json
 import mimetypes
 import os
+import ssl
 import sys
 import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
+
+import certifi
 
 
 def build_multipart(image_path: Path) -> tuple[bytes, str]:
@@ -56,7 +59,8 @@ def main() -> int:
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        tls_context = ssl.create_default_context(cafile=certifi.where())
+        with urllib.request.urlopen(request, timeout=30, context=tls_context) as response:
             print(json.dumps(json.load(response), ensure_ascii=False, indent=2))
             return 0
     except urllib.error.HTTPError as exc:
@@ -69,4 +73,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

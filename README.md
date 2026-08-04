@@ -4,9 +4,9 @@ SilverGuard OCR API 面向血压计屏幕数字识别场景，提供受控的图
 
 ## 当前状态
 
-- 私有测试阶段
+- 私有 Beta 已部署，公网健康检查与鉴权路径已验证
 - 公开仓库仅提供接口约定和调用示例
-- 正式 API 地址与访问密钥只向获准测试者提供
+- API 地址公开，访问密钥只向获准测试者单独提供
 - 不用于诊断、治疗或替代专业医疗建议
 
 ## 识别结果
@@ -26,17 +26,26 @@ SilverGuard OCR API 面向血压计屏幕数字识别场景，提供受控的图
 设置服务地址与访问密钥：
 
 ```bash
-export SILVERGUARD_API_BASE_URL="https://your-approved-endpoint.example"
+export SILVERGUARD_API_BASE_URL="https://101.133.169.249"
 export SILVERGUARD_API_KEY="your-issued-key"
 ```
 
 然后运行：
 
 ```bash
+python -m pip install -r examples/requirements.txt
 python examples/python_client.py /path/to/blood-pressure-monitor.jpg
 ```
 
 完整接口约定见 [openapi.yaml](openapi.yaml)。
+
+不带密钥的健康检查可用于确认服务在线：
+
+```bash
+curl https://101.133.169.249/healthz/silverguard
+```
+
+识别结果为 `uncertain` 或 `needs_confirmation: true` 时必须人工复核；即使返回 `success`，保存前也应由用户核对设备屏幕。
 
 项目当前验证结果与适用边界见 [EVALUATION.md](EVALUATION.md)。
 
