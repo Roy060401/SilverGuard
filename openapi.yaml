@@ -4,8 +4,8 @@ info:
   version: 0.1.0-private-beta
   description: Controlled API for recognizing blood-pressure monitor readings. Model weights and server implementation are not distributed.
 servers:
-  - url: https://your-approved-endpoint.example
-    description: Replace with the endpoint provided after access approval.
+  - url: https://101.133.169.249
+    description: Private beta endpoint. An issued API key is still required.
 paths:
   /v1/recognize/blood-pressure:
     post:
@@ -72,4 +72,3 @@ components:
           nullable: true
         needs_confirmation:
           type: boolean
-

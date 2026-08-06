@@ -23,6 +23,8 @@
 
 API 结果必须由用户核对。低置信度、字段关系异常或画面质量不足时，服务应返回 `uncertain` 或 `failed`，而不是猜测数值。
 
+公网 Beta 上线时使用三张公开标注整图做了冒烟验证：一张 `137/81/68` 完全正确并返回 `success`；另外两张存在心率候选不足，服务返回 `uncertain` 和 `needs_confirmation: true`。这只验证了服务路径与保守门控，不构成端到端准确率统计。
+
 ## Not a medical device claim
 
 SilverGuard OCR API 只辅助读取设备显示数字，不测量血压，不判断健康状态，也不提供诊断或治疗建议。
